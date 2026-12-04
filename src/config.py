@@ -107,3 +107,25 @@ MARKET_END = "2024-12-31"  # end of the sample; paper Table B.2
 MARKET_PAPER_N_RETURNS = [6288, 6288, 6288, 6313, 6347, 6389, 4451, 6125, 6159, 6278, 6315, 6190]  # returns per market in Table B.2
 EXP9_NILE_FIRST_YEAR = 1871  # first year of the Nile series; paper B.8
 EXP9_NILE_LAST_YEAR = 1970  # last year of the Nile series; paper B.8
+
+# ------------------------------------------- paper reference values (Table 3, S1, S2, S4)
+EXP1_PAPER_EFF = {  # Table 3 Panel A, columns N, t10, t6, t5, t4, t3
+    "gauss_log": [1.000, 0.867, 0.600, 0.400, 0.000, 0.000],
+    "t_log": [0.903, 0.986, 1.000, 0.997, 0.983, 0.940],
+    "gauss_dp": [0.950, 0.993, 0.979, 0.965, 0.938, 0.885],
+    "gauss_crps": [0.808, 0.912, 0.954, 0.969, 0.984, 0.993],
+    "t_crps": [0.803, 0.913, 0.958, 0.974, 0.989, 0.998],
+    "t_dp": [0.815, 0.917, 0.956, 0.968, 0.980, 0.985]}
+EXP1_PAPER_DELTA = {  # Table 3 Panel C
+    "gauss_log": [0.0] * 6,
+    "t_log": [0.139, 0.071, 0.0, -0.047, -0.140, -0.390],
+    "gauss_dp": [0.0, -0.056, -0.123, -0.170, -0.266, -0.528],
+    "gauss_crps": [0.0, -0.095, -0.189, -0.249, -0.363, -0.652],
+    "t_crps": [0.186, 0.092, 0.0, -0.059, -0.171, -0.457],
+    "t_dp": [0.187, 0.094, 0.0, -0.061, -0.176, -0.469]}
+EXP1_PAPER_FISHER = [0.5000, 0.3846, 0.3333, 0.3125, 0.2857, 0.2500]  # Table 3 I_F row
+EXP10_PAPER_S1 = {"gauss_log": (0.500, 0.500, 1.414), "gauss_dp": (0.357, 0.268, 1.451),
+                  "gauss_crps": (0.071, 0.012, 1.573), "gauss_mmd": (0.034, 0.002, 1.456)}  # (J, K, sqrtK/|J|), Table S1
+EXP10_PAPER_S2 = {"gauss_log": (63.000, 3.200, float("inf")), "gauss_dp": (0.898, 0.106, 21.842),
+                  "gauss_crps": (4.000, 0.283, 13.333), "gauss_mmd": (4.103, 0.268, 21.155),
+                  "t_log": (7.472, 0.440, 26.741)}  # (g(B), initial response, cumulative bound), Table S2

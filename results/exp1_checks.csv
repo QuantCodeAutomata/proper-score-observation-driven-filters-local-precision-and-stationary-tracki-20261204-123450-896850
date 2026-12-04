@@ -1,0 +1,12 @@
+check,value
+kappa_log(t10) - (kurt-1),0.0
+eff_log(t10) - (nu-4)(nu+3)/(nu(nu-1)),-1.1102230246251565e-16
+kappa_log(t6) - (kurt-1),-8.881784197001252e-16
+eff_log(t6) - (nu-4)(nu+3)/(nu(nu-1)),1.1102230246251565e-16
+kappa_log(t5) - (kurt-1),0.0
+eff_log(t5) - (nu-4)(nu+3)/(nu(nu-1)),0.0
+delta_tlog(N) (paper 0.139128390),0.1391283895250912
+"E_N[g] at delta=0, Student-t6 log (paper 0.100830790)",0.10083078996723738
+"E_N[m] at delta=0, Student-t6 log (paper 0.747923025)",0.7479230250819068
+eff_tlog(t6) - 1,0.0
+eff_gausslog(N) - 1,4.440892098500626e-16
