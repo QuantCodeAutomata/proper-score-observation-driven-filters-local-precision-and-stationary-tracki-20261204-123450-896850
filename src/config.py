@@ -84,6 +84,7 @@ EXP5_SLOPE_B = [35.0, 60.0, 100.0]  # B values for the log-log slope; paper B.6
 # ------------------------------------------------------- exp_6 (events)
 EXP6_BAHT_EVENT = "1997-07-02"  # Thai baht float date; paper B.2
 EXP6_SP_EVENT = "2008-09-29"  # S&P 500 event date; paper B.2
+TRADING_DAYS = 252  # annualisation factor for daily variance; the paper does not state its convention
 EXP6_TRAIN_YEARS = 5  # length of the pre-event training window in years; paper B.2
 EXP6_BAHT_WINDOW = (-40, 125)  # sessions displayed around the baht event; paper B.6
 EXP6_SP_WINDOW = (-40, 90)  # sessions displayed around the S&P event; paper B.6
@@ -103,8 +104,7 @@ EXP10_Z_GRID = (-5.0, 5.0, 2001)  # (min, max, points) for the driver curves; pa
 # ------------------------------------------- market data (exp_4, exp_5, exp_6)
 MARKET_NAMES = ["SPX", "NDX", "DJI", "FTSE", "DAX", "CAC", "STOXX50", "N225", "HSI", "TSX", "ASX", "BVSP"]  # the twelve markets of Table B.2
 MARKET_INDEX_SYMBOLS = ["^GSPC", "^IXIC", "^DJI", "^FTSE", "^GDAXI", "^FCHI", "^STOXX50E", "^N225", "^HSI", "^GSPTSE", "^AXJO", "^BVSP"]  # index tickers of the paper (Table B.2)
-MARKET_PROXY_TICKERS = ["SPY", "QQQ", "DIA", "EWU", "EWG", "EWQ", "FEZ", "EWJ", "EWH", "EWC", "EWA", "EWZ"]  # exchange-traded proxies served by the data provider (index symbols are not served)
-MARKET_START = ["2000-01-03", "2000-01-03", "2000-01-03", "2000-01-04", "2000-01-03", "2000-01-03", "2007-04-02", "2000-01-04", "2000-01-03", "2000-01-04", "2000-01-04", "2000-01-03"]  # first quote date requested; paper Table B.2 (first return date is one session later)
+MARKET_START = ["2000-01-03", "2000-01-03", "2000-01-03", "2000-01-04", "2000-01-03", "2000-01-03", "2007-03-30", "2000-01-04", "2000-01-03", "2000-01-04", "2000-01-04", "2000-01-03"]  # first quote date requested; paper Table B.2 (first return date is one session later)
 MARKET_END = "2024-12-31"  # end of the sample; paper Table B.2
 MARKET_PAPER_N_RETURNS = [6288, 6288, 6288, 6313, 6347, 6389, 4451, 6125, 6159, 6278, 6315, 6190]  # returns per market in Table B.2
 EXP9_NILE_FIRST_YEAR = 1871  # first year of the Nile series; paper B.8
@@ -131,3 +131,9 @@ EXP10_PAPER_S1 = {"gauss_log": (0.500, 0.500, 1.414), "gauss_dp": (0.357, 0.268,
 EXP10_PAPER_S2 = {"gauss_log": (63.000, 3.200, float("inf")), "gauss_dp": (0.898, 0.106, 21.842),
                   "gauss_crps": (4.000, 0.283, 13.333), "gauss_mmd": (4.103, 0.268, 21.155),
                   "t_log": (7.472, 0.440, 26.741)}  # (g(B), initial response, cumulative bound), Table S2
+
+# ------------------------------------------------ exp_8 assumptions (latent law not given in the paper)
+EXP8_X_PHI = 0.97  # persistence of the latent AR(1) log variance; not specified in the paper
+EXP8_X_SIGMA = 0.15  # shock scale of the latent AR(1) log variance; not specified in the paper
+EXP8_N_EXTRA_SEEDS = 9  # additional seeds (seed + 1, ...) for the dispersion of the point summaries; not in the paper
+EXP9_ALPHA_MAX = 2.0  # upper bound on alpha of the location filters (stable for the log update); not specified in the paper

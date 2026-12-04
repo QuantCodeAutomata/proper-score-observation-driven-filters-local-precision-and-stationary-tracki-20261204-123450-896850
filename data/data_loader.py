@@ -10,6 +10,7 @@ from pathlib import Path
 
 import pandas as pd
 import requests
+import yfinance as yf
 from dotenv import load_dotenv
 
 API_ROOT = "https://quantx-api.limex.pro/apis/dataloader"
@@ -208,14 +209,25 @@ FRED_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv"
 
 
 def load_market_ohlc(ticker: str, start_date: str, end_date: str) -> pd.DataFrame:
-    """Daily OHLC of one instrument as a frame indexed by trading date (columns open, high, low, close).
+    """Daily OHLC (Yahoo Finance, the paper's source) of one index as a frame indexed by trading date.
 
-    Days with a missing quote are dropped (listwise deletion).
+    Index symbols are not served by the Dataloader and need an unavailable Massive index entitlement
+    (HTTP 502 NOT_AUTHORIZED for I:SPX), so the paper's own Yahoo Finance series are used.
+    Columns are open, high, low, close (not adjusted); days with a missing quote are dropped.
     """
-    bars, meta = load_ohlcv([ticker], start_date, end_date, "1d")
-    if meta["failed"]:
-        raise DataloaderError(f"{ticker}: {meta['failed']}")
-    frame = bars.set_index("date")[["open", "high", "low", "close"]].dropna()
+    path = CACHE_DIR / f"yahoo_{ticker.replace('^', '')}_{start_date}_{end_date}.csv"
+    if not path.exists():
+        raw = yf.download(ticker, start=start_date,
+                          end=(pd.Timestamp(end_date) + pd.Timedelta(days=1)).strftime("%Y-%m-%d"),
+                          auto_adjust=False, progress=False)
+        if raw.empty:
+            raise DataloaderError(f"{ticker}: Yahoo Finance returned no rows")
+        raw.columns = [c[0] for c in raw.columns]
+        CACHE_DIR.mkdir(parents=True, exist_ok=True)
+        raw[["Open", "High", "Low", "Close"]].to_csv(path)
+    raw = pd.read_csv(path, index_col=0, parse_dates=True)
+    frame = raw.rename(columns=str.lower).dropna()
+    frame.index.name = "date"
     assert (frame > 0).all().all(), "non-positive prices"
     assert frame["low"].le(frame[["open", "close"]].min(axis=1) + 1e-9).all()
     return frame
