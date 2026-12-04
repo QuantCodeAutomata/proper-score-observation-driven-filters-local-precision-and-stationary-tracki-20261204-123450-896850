@@ -1,0 +1,3 @@
+filtered_state,loss_post_break_only,metric,gauss_log,gauss_log_se,density_power,density_power_se,diff,diff_se,paper_gauss_log,paper_density_power,paper_diff,paper_diff_se,gauss_log_risk_excess,density_power_risk_excess
+True,True,delay,29.0482,0.11733627839722632,42.75775,0.11907399874755986,13.70955,0.11878023773809707,29.425,42.817,13.392,0.117,0.0,0.0
+True,True,loss,26.282105375268333,0.11635432959023637,41.73849131739377,0.12073939406766604,15.456385942125436,0.11285669469596105,26.234,41.6,15.366,0.1,13.141052687634167,20.869245658696887

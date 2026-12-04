@@ -41,6 +41,8 @@ EXP7_GAIN = 0.05  # common curvature-normalised gain; paper B.2
 EXP7_DELAY_WINDOW = 10  # trailing-mean window for the adaptation delay (dates); paper B.2
 EXP7_DELAY_LEVEL = 0.9  # fraction of the new log variance to be reached; paper B.2
 EXP7_SEED = 20260430  # seed; paper B.2
+EXP7_FILTERED = True  # delay and loss use the state after updating with y_t; the paper does not state the timing
+EXP7_LOSS_POST_BREAK_ONLY = True  # loss summed over the 300 post-break dates; the paper does not state the date range
 
 # ----------------------------------------------------- exp_8 (jump contam.)
 EXP8_N = 12000  # series length; paper B.2
