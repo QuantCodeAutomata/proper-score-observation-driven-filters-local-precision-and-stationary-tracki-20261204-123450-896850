@@ -1,0 +1,3 @@
+,n_hypotheses,n_reject,n_reject_more_hits,reject_1pct_gauss,reject_1pct_t,reject_5pct_gauss,reject_5pct_t,boundary_p_below,boundary_p_above
+all_markets,192.0,49.0,49.0,40.0,5.0,4.0,0.0,0.038440687408429715,0.06354113613769259
+excluding_NDX,176.0,45.0,45.0,36.0,5.0,4.0,0.0,0.03523729679106057,0.058209012825438666

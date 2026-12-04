@@ -22,15 +22,13 @@ def half_decay_year(years: np.ndarray, disp: np.ndarray, peak_year: int) -> int 
     return int(years[after][0]) if after.any() else None
 
 
-def main() -> None:
-    nile = load_nile()
-    years, y = nile.index.values, nile.values.astype(float)
+def analyse(years: np.ndarray, y: np.ndarray, phi_fixed: float | None) -> tuple[list[dict], dict, dict, float]:
+    """Fit the three cells on 1871-1944, run clean and perturbed paths; phi_fixed pins the persistence."""
     train = years <= config.EXP9_TRAIN_END_YEAR
-    fits = fit_location_cells(y[train])
+    fits = fit_location_cells(y[train], phi_fixed)
     sigma = fits["log"]["sigma"]
-    shock = config.EXP9_SHOCK_SIZE * sigma
     y_pert = y.copy()
-    y_pert[years == config.EXP9_SHOCK_YEAR] += shock
+    y_pert[years == config.EXP9_SHOCK_YEAR] += config.EXP9_SHOCK_SIZE * sigma
     rows, clean_paths, disp_paths = [], {}, {}
     for crit in CRITERIA:
         th = fits[crit]["theta"]
@@ -41,10 +39,19 @@ def main() -> None:
         py = int(years[win][np.abs(disp[win]).argmax()])
         peak = float(np.abs(disp[win]).max() / sigma)
         clean_paths[crit], disp_paths[crit] = clean, disp
-        rows.append({"cell": crit, "peak_year": py, "peak_displacement_sigma_log": peak,
+        rows.append({"fit": "estimated" if phi_fixed is None else f"phi fixed at {phi_fixed}", "cell": crit,
+                     "peak_year": py, "peak_displacement_sigma_log": peak,
                      "paper_peak": PAPER[crit][0], "half_decay_year": half_decay_year(years[win], disp[win], py),
                      "paper_half_decay_year": PAPER[crit][1], "mubar": th[0], "phi": th[1], "alpha": th[2],
                      "sigma_log": sigma, "n_train": int(train.sum()), "objective": fits[crit]["objective"]})
+    return rows, clean_paths, disp_paths, sigma
+
+
+def main() -> None:
+    nile = load_nile()
+    years, y = nile.index.values, nile.values.astype(float)
+    rows, clean_paths, disp_paths, sigma = analyse(years, y, None)
+    rows += analyse(years, y, config.EXP9_PHI_SENSITIVITY)[0]
     df = pd.DataFrame(rows)
     df.to_csv(f"{RES}/exp9_summary.csv", index=False)
     print(df.to_string())

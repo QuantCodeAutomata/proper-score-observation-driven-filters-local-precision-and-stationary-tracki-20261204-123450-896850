@@ -55,7 +55,7 @@ def filter_path(criterion: str, theta, y, sigma: float):
     return jax.lax.scan(step, mubar, jnp.asarray(y))[1]
 
 
-def _fit(criterion: str, y: np.ndarray, sigma: float | None) -> dict:
+def _fit(criterion: str, y: np.ndarray, sigma: float | None, phi_fixed: float | None = None) -> dict:
     """Minimise the training mean score from fixed starts; sigma is estimated when None (log criterion)."""
     y = jnp.asarray(y)
 
@@ -71,10 +71,12 @@ def _fit(criterion: str, y: np.ndarray, sigma: float | None) -> dict:
         return float(v), np.asarray(g, dtype=float)
 
     mean, sd = float(np.mean(y)), float(np.std(y))
-    bounds = [(float(np.min(y)), float(np.max(y))), (-config.EXP4_PHI_MAX, config.EXP4_PHI_MAX),
+    phi_bounds = (-config.EXP4_PHI_MAX, config.EXP4_PHI_MAX) if phi_fixed is None else (phi_fixed, phi_fixed)
+    bounds = [(float(np.min(y)), float(np.max(y))), phi_bounds,
               (config.EXP4_ALPHA_MIN, config.EXP9_ALPHA_MAX), (np.log(sd) - 3, np.log(sd) + 3)]
     best = None
     for phi0, a0 in zip((0.9, 0.5, 0.0, 0.8, 0.95, 0.3, 0.7, -0.3), (0.3, 0.5, 0.8, 0.1, 0.2, 0.6, 0.4, 0.5)):
+        phi0 = phi0 if phi_fixed is None else phi_fixed
         res = optimize.minimize(f, [mean, phi0, a0, np.log(sd)], jac=True, method="L-BFGS-B",
                                 bounds=bounds if sigma is None else bounds[:3] + [(0.0, 0.0)],
                                 options={"maxiter": 500, "ftol": 1e-12, "gtol": 1e-9})
@@ -84,10 +86,13 @@ def _fit(criterion: str, y: np.ndarray, sigma: float | None) -> dict:
     return {"theta": x[:3], "sigma": float(np.exp(x[3])) if sigma is None else sigma, "objective": float(best.fun)}
 
 
-def fit_location_cells(y_train: np.ndarray) -> dict:
-    """Fit the log cell with sigma estimated (sigma_log), then the CRPS and density-power cells at that sigma."""
-    fits = {"log": _fit("log", y_train, None)}
+def fit_location_cells(y_train: np.ndarray, phi_fixed: float | None = None) -> dict:
+    """Fit the log cell with sigma estimated (sigma_log), then the CRPS and density-power cells at that sigma.
+
+    phi_fixed pins the persistence (profile fit) for the sensitivity analysis; None estimates it.
+    """
+    fits = {"log": _fit("log", y_train, None, phi_fixed)}
     sigma_log = fits["log"]["sigma"]
     for crit in ("crps", "dp"):
-        fits[crit] = _fit(crit, y_train, sigma_log)
+        fits[crit] = _fit(crit, y_train, sigma_log, phi_fixed)
     return fits

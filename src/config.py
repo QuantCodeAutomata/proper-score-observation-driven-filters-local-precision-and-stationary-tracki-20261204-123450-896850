@@ -136,4 +136,5 @@ EXP10_PAPER_S2 = {"gauss_log": (63.000, 3.200, float("inf")), "gauss_dp": (0.898
 EXP8_X_PHI = 0.97  # persistence of the latent AR(1) log variance; not specified in the paper
 EXP8_X_SIGMA = 0.15  # shock scale of the latent AR(1) log variance; not specified in the paper
 EXP8_N_EXTRA_SEEDS = 9  # additional seeds (seed + 1, ...) for the dispersion of the point summaries; not in the paper
+EXP9_PHI_SENSITIVITY = 0.999  # persistence pinned in the sensitivity refit (the training objective is flat in phi); not in the paper
 EXP9_ALPHA_MAX = 2.0  # upper bound on alpha of the location filters (stable for the log update); not specified in the paper
